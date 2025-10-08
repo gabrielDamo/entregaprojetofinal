@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Minha Loja</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    
+   
+</head>
+<body class="bg-light">
+
+    <nav class="navbar">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'lista_produtos' %}">Loja</a>
+            <div class="menu">
+                <button id="themeToggle" class="theme-toggle" aria-label="Alternar tema">
+                    <span class="icon">🌙</span> Tema
+                  </button>
+                <a href="{% url 'lista_produtos' %}">Produtos</a>
+                <a href="{% url 'produtos_filtrados' %}">Pesquisar</a>
+                <a href="#">Sobre</a>
+                <a href="#">Contato</a>
+                
+                  
+
+                {% if user.is_authenticated%}
+                    <a href="(% url 'ver_carrinho'%)">Carrinho ({{carrinho|length}})</a>
+                    
+                    <div>
+                        <button>
+                            Olá, {{ user.first_name|default:user.username }}
+                        </button>
+
+                        <div>
+                            <form action="{% url 'minha_conta'%}" method="get">
+                                <button type="submit">Minha Conta</button>
+                            </form>
+
+                            <hr>
+
+                            <form action="{% url 'logout' %}" method="post">
+                                {% csrf_token %}
+                                <button type="submit">Sair</button>
+                            </form>
+                        </div>
+                    </div>
+            
+                {% else %}
+                    <a href="{% url 'login' %}">Login</a>
+                    <a  href="{% url 'registrar' %}">registrar</a>
+                {% endif %}
+            </div>
+        </div>
+        </nav>
+
+        <main>
+            {% if messages %}
+                <div>
+                    {% for message in messages %}
+                    <div>
+                        {{ message }}
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+           {% block content %}
+           {% endblock %}
+        </div>
+    </main>
+    <footer class="footer">
+        <p>Loja</p>
+    </footer>
+    <script>
+        (function () {
+          const root = document.documentElement;
+          const KEY  = 'theme'; // 'dark' | 'light'
+          const btn  = document.getElementById('themeToggle');
+        
+          function setIcon() {
+            const icon = btn && btn.querySelector('.icon');
+            if (!icon) return;
+            icon.textContent = (root.getAttribute('data-theme') === 'dark') ? '☀️' : '🌙';
+          }
+        
+          function apply(theme) {
+            // força sempre um valor explícito: 'dark' ou 'light'
+            root.setAttribute('data-theme', theme);
+            setIcon();
+          }
+        
+          // 1) Aplica preferência salva ou segue o sistema apenas se NÃO houver salva
+          const saved = localStorage.getItem(KEY);
+          if (saved === 'dark' || saved === 'light') {
+            apply(saved);
+          } else {
+            const prefersDark = window.matchMedia &&
+                                window.matchMedia('(prefers-color-scheme: dark)').matches;
+            apply(prefersDark ? 'dark' : 'light');
+          }
+        
+          // 2) Clique do botão alterna e salva
+          if (btn) {
+            btn.addEventListener('click', function () {
+              const isDark = root.getAttribute('data-theme') === 'dark';
+              const next = isDark ? 'light' : 'dark';
+              localStorage.setItem(KEY, next);
+              apply(next);
+            });
+          }
+        })();
+        </script>
+        
+</body>
+</html>

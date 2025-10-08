@@ -1,0 +1,469 @@
+/* ===================================================
+   RESET GERAL
+=================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #e0f7f5; /* verde-água suave */
+  color: #1f2937;
+}
+
+/* ===================================================
+   NAVBAR (base.html)
+=================================================== */
+.navbar {
+  width: 100%;
+  background: #00bfa5;            /* verde-água forte */
+  border-bottom: 1px solid #009e8b;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  position: sticky; top: 0; z-index: 100;
+}
+
+.navbar .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;        /* CENTRALIZA tudo */
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  color: #fff;
+  text-decoration: none;
+  margin-right: 20px;
+  transition: opacity .2s ease;
+}
+.navbar-brand:hover { opacity: .9; }
+
+/* Menu centralizado */
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;        /* CENTRALIZADO */
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.menu a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background .2s ease, color .2s ease;
+}
+.menu a:hover { background: rgba(255,255,255,.2); }
+
+/* Botões de login/registrar */
+.menu a[href*="login"],
+.menu a[href*="registrar"]{
+  background: #00796b;
+  color: #fff;
+  border-radius: 10px;
+  padding: 8px 14px;
+}
+.menu a[href*="login"]:hover,
+.menu a[href*="registrar"]:hover{ background: #004d40; }
+
+/* Dropdown (usuário logado) */
+.menu > div { position: relative; }
+.menu > div > button{
+  background: rgba(255,255,255,.25);
+  color: #fff; border: 0;
+  border-radius: 8px; padding: 8px 12px;
+  font-weight: 500; cursor: pointer;
+  transition: background .2s ease;
+}
+.menu > div > button:hover{ background: rgba(255,255,255,.35); }
+
+.menu > div > div{
+  display: none; position: absolute; right: 0; top: 100%;
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  box-shadow: 0 6px 14px rgba(0,0,0,.08);
+  margin-top: 8px; min-width: 180px; z-index: 10;
+}
+.menu > div:hover > div,
+.menu > div:focus-within > div{ display: block; }
+
+.menu form { margin: 0; }
+.menu form button{
+  width: 100%; border: 0; background: transparent;
+  text-align: left; padding: 10px 14px; cursor: pointer;
+  color: #374151; border-radius: 8px; transition: background .2s ease;
+}
+.menu form button:hover{ background: #f3f4f6; }
+
+/* ===================================================
+   CONTEÚDO PRINCIPAL (base.html)
+=================================================== */
+main { max-width: 1200px; margin: 40px auto; padding: 0 24px; }
+main h1, main h2, main h3 { color: #0b3b37; margin-bottom: 14px; text-align: center; }
+main p { color: #374151; line-height: 1.6; }
+
+.messages { margin-bottom: 20px; }
+.messages div{
+  background: #d1fff7;
+  color: #00564b;
+  border-radius: 10px;
+  padding: 12px 16px; margin-bottom: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+/* ===================================================
+   LISTA DE PRODUTOS (lista_produtos.html)
+=================================================== */
+.product-grid{
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin-top: 20px;
+}
+.col-md-4{
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  overflow: hidden; transition: transform .2s, box-shadow .2s;
+}
+.col-md-4:hover{ transform: translateY(-3px); box-shadow: 0 8px 18px rgba(0,0,0,.08); }
+
+/* ===================================================
+   CARRINHO (carrinho.html)
+=================================================== */
+table{
+  width: 100%; border-collapse: collapse; background: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  border-radius: 10px; overflow: hidden;
+}
+table th, table td{
+  padding: 12px 16px; border-bottom: 1px solid #e5e7eb; text-align: center;
+}
+table th{
+  background: #e0fffb; color: #00695c; font-weight: 700;
+}
+table td a{ color: #dc2626; text-decoration: none; font-weight: 500; }
+table td a:hover{ text-decoration: underline; }
+table tr:last-child td{ font-weight: 700; background: #f9fafb; }
+
+/* Botões genéricos/links de ação */
+a.btn, div a{
+  display: inline-block; padding: 10px 16px;
+  background: #00796b; color: #fff; border-radius: 8px;
+  margin: 10px 6px 0 0; text-decoration: none; transition: background .2s ease;
+}
+a.btn:hover, div a:hover{ background: #005349; }
+
+/* ===================================================
+   CHECKOUT CONCLUÍDO (checkout_concluido.html)
+=================================================== */
+.checkout-message{
+  background: #ecfdf5; color: #065f46;
+  padding: 30px; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  text-align: center;
+}
+.checkout-message a{
+  margin-top: 20px; display: inline-block;
+  background: #00796b; color: #fff; padding: 10px 16px;
+  border-radius: 8px; text-decoration: none;
+}
+.checkout-message a:hover{ background: #005349; }
+
+/* ===================================================
+   EXCLUIR CONTA (excluir_conta_confirm.html)
+=================================================== */
+.confirm-box{
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 12px;
+  max-width: 600px; margin: 40px auto; padding: 30px; text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,.05);
+}
+.confirm-box p{ margin-bottom: 16px; }
+.confirm-box strong{ color: #dc2626; }
+.confirm-box button,
+.confirm-box a{
+  display: inline-block; padding: 10px 16px; border-radius: 8px;
+  text-decoration: none; margin: 6px;
+}
+.confirm-box a{ background: #e5e7eb; color: #111827; }
+.confirm-box button{
+  background: #dc2626; color: #fff; border: none; cursor: pointer;
+}
+.confirm-box button:hover{ background: #b91c1c; }
+
+/* ===================================================
+   LISTA FILTRADA (lista_produtos_filtrada.html)
+=================================================== */
+.card{
+  background: #fff; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  padding: 20px; margin-bottom: 30px; max-width: 1000px; margin-left: auto; margin-right: auto;
+}
+.card-body{ display: block; }
+.form-row{ display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.form-label{ display: block; font-weight: 600; color: #00695c; margin-bottom: 6px; }
+.btn{
+  background: #00796b; color: #fff; border: none; border-radius: 8px;
+  padding: 8px 14px; cursor: pointer; transition: background .2s ease;
+}
+.btn:hover{ background: #005349; }
+
+/* ===================================================
+   MINHA CONTA (minha_conta.html)
+=================================================== */
+.account-box{
+  background: #fff; border-radius: 12px; padding: 30px; max-width: 700px;
+  margin: 40px auto; box-shadow: 0 4px 10px rgba(0,0,0,.05);
+}
+.account-box p{ margin-bottom: 10px; }
+.account-box a{
+  display: inline-block; padding: 8px 14px; margin: 8px;
+  border-radius: 8px; text-decoration: none; background: #00796b; color: #fff;
+}
+.account-box a:hover{ background: #005349; }
+
+/* ===================================================
+   SENHA ALTERADA (password_change_done.html)
+=================================================== */
+.password-done{
+  background: #ecfdf5; color: #065f46;
+  padding: 30px; border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.05);
+  text-align: center;
+}
+.password-done a{
+  display: inline-block; margin-top: 16px;
+  background: #00796b; color: #fff; padding: 10px 16px;
+  border-radius: 8px; text-decoration: none;
+}
+.password-done a:hover{ background: #005349; }
+
+/* ===================================================
+   DETALHES DO PRODUTO (produto_detail.html)
+=================================================== */
+.produto-detalhe-img{
+  width: 100%; max-width: 420px;
+  border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.08);
+  object-fit: cover;
+}
+.card-title{ font-size: 1.6em; font-weight: 700; color: #0b3b37; }
+
+button{
+  background: #00796b; color: #fff; border: none;
+  border-radius: 10px; padding: 10px 16px; cursor: pointer;
+  font-weight: 500; margin: 8px 8px 0 0; transition: background .2s ease;
+}
+button:hover{ background: #005349; }
+button[style*="not-allowed"]{ background: #9ca3af; color: #fff; cursor: not-allowed; }
+
+/* ===================================================
+   FORMULÁRIOS (registrar.html e gerais)
+=================================================== */
+form{ display: flex; flex-direction: column; gap: 12px; }
+form label{ font-weight: 600; margin-bottom: 4px; color: #00695c; }
+form input, form select, form textarea{
+  width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #d1d5db;
+  background: #fff; transition: border .2s ease, box-shadow .2s ease;
+}
+form input:focus, form select:focus, form textarea:focus{
+  border-color: #00bfa5; box-shadow: 0 0 0 3px rgba(0,191,165,.25); outline: none;
+}
+form small{ font-size: 13px; color: #6b7280; }
+form p[style*="color: red"]{ margin-top: 4px; font-size: 14px; }
+form button.btn{
+  align-self: flex-start; background: #00796b; color: #fff;
+  padding: 10px 18px; border-radius: 10px; cursor: pointer; transition: background .2s ease;
+}
+form button.btn:hover{ background: #005349; }
+
+/* ===================================================
+   REGISTRO CONCLUÍDO (registro_concluido.html)
+=================================================== */
+.registro-concluido{
+  max-width: 500px; margin: 60px auto;
+  background: #ecfdf5; border-radius: 12px; padding: 30px;
+  text-align: center; color: #065f46; box-shadow: 0 4px 10px rgba(0,0,0,.05);
+}
+.registro-concluido h1{ margin-bottom: 10px; }
+.registro-concluido a{
+  display: inline-block; margin-top: 18px;
+  background: #00796b; color: #fff; text-decoration: none;
+  padding: 10px 16px; border-radius: 8px; transition: background .2s ease;
+}
+.registro-concluido a:hover{ background: #005349; }
+
+/* ===================================================
+   FOOTER (base.html)
+=================================================== */
+footer{
+  background: #004d40; color: #e0f2f1; text-align: center;
+  padding: 22px; font-size: 14px; margin-top: 60px;
+}
+footer a{ color: #80deea; text-decoration: none; }
+footer a:hover{ text-decoration: underline; }
+
+/* ===================================================
+   RESPONSIVIDADE
+=================================================== */
+@media (max-width: 768px){
+  .navbar .container{ flex-direction: column; gap: 12px; }
+  .menu{ flex-wrap: wrap; justify-content: center; }
+  main{ padding: 0 16px; }
+  table th, table td{ font-size: 14px; padding: 8px; }
+  .row{ flex-direction: column; align-items: center; }
+  .produto-detalhe-img{ max-width: 100%; }
+}
+
+/* ===================================================
+   DARK MODE — automático (prefers-color-scheme)
+   e manual (html[data-theme="dark"])
+   OBS: O manual SEMPRE vence o automático.
+=================================================== */
+
+/* --------- base do tema escuro (prefers-color-scheme) --------- */
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) body { background-color: #0f1e1c; color: #e6fffb; }
+  html:not([data-theme]) .navbar { background: #00695c; border-bottom-color: #00534a; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  html:not([data-theme]) .navbar-brand { color: #d7fffb; }
+  html:not([data-theme]) .menu a { color: #eaffff; }
+  html:not([data-theme]) .menu a:hover { background: rgba(255,255,255,.12); }
+  html:not([data-theme]) .menu a[href*="login"], html:not([data-theme]) .menu a[href*="registrar"]{ background: #0aa08f; color: #0b1a18; }
+  html:not([data-theme]) .menu a[href*="login"]:hover, html:not([data-theme]) .menu a[href*="registrar"]:hover{ background: #067e71; color: #eaffff; }
+  html:not([data-theme]) .menu > div > button{ background: rgba(255,255,255,.18); color: #ecfffd; }
+  html:not([data-theme]) .menu > div > button:hover{ background: rgba(255,255,255,.28); }
+  html:not([data-theme]) .menu > div > div{ background: #0f2321; border-color: #1a3a37; box-shadow: 0 14px 28px rgba(0,0,0,.45); }
+  html:not([data-theme]) .menu form button{ color: #c7fffa; }
+  html:not([data-theme]) .menu form button:hover{ background: #132f2c; }
+
+  html:not([data-theme]) .messages div{ background: #0f3b36; color: #9ff0e8; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+
+  html:not([data-theme]) .card,
+  html:not([data-theme]) .account-box,
+  html:not([data-theme]) .confirm-box,
+  html:not([data-theme]) .registro-concluido,
+  html:not([data-theme]) .checkout-message {
+    background: #0f2321; color: #dffcf9; border-color: #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  }
+
+  html:not([data-theme]) .form-label { color: #78e3d8; }
+  html:not([data-theme]) form input, html:not([data-theme]) form select, html:not([data-theme]) form textarea { background: #102725; color: #dffcf9; border-color: #1a3a37; }
+  html:not([data-theme]) form input:focus, html:not([data-theme]) form select:focus, html:not([data-theme]) form textarea:focus{ border-color: #00d2bf; box-shadow: 0 0 0 3px rgba(0,210,191,.25); }
+  html:not([data-theme]) form small { color: #9ad8d1; }
+  html:not([data-theme]) form p[style*="color: red"] { color: #ffb4b4 !important; }
+
+  html:not([data-theme]) .btn,
+  html:not([data-theme]) button,
+  html:not([data-theme]) a.btn,
+  html:not([data-theme]) .account-box a,
+  html:not([data-theme]) .registro-concluido a,
+  html:not([data-theme]) .checkout-message a,
+  html:not([data-theme]) .confirm-box button { background: #0aa08f; color: #07201d; }
+  html:not([data-theme]) .btn:hover,
+  html:not([data-theme]) button:hover,
+  html:not([data-theme]) a.btn:hover,
+  html:not([data-theme]) .account-box a:hover,
+  html:not([data-theme]) .registro-concluido a:hover,
+  html:not([data-theme]) .checkout-message a:hover,
+  html:not([data-theme]) .confirm-box button:hover { background: #067e71; color: #eaffff; }
+  html:not([data-theme]) button[style*="not-allowed"]{ background: #3a4a49 !important; color: #b7c5c4 !important; }
+
+  html:not([data-theme]) .col-md-4{ background: #0f2321; border: 1px solid #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  html:not([data-theme]) .col-md-4:hover{ box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+
+  html:not([data-theme]) table{ background: #0f2321; border: 1px solid #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+  html:not([data-theme]) table th, html:not([data-theme]) table td{ border-bottom-color: #1a3a37; color: #dffcf9; }
+  html:not([data-theme]) table th{ background: #10302d; color: #9ff0e8; }
+  html:not([data-theme]) table td a{ color: #ff9292; }
+  html:not([data-theme]) table tr:last-child td{ background: #102725; }
+
+  html:not([data-theme]) .produto-detalhe-img{ box-shadow: 0 10px 26px rgba(0,0,0,.5); }
+  html:not([data-theme]) .card-title{ color: #c8fff7; }
+
+  html:not([data-theme]) footer{ background: #002d28; color: #c7fffa; }
+  html:not([data-theme]) footer a{ color: #58e6f0; }
+  html:not([data-theme]) footer a:hover{ color: #8ff3fa; }
+
+  html:not([data-theme]) a { color: #89efe7; }
+  html:not([data-theme]) a:hover { color: #b6faf3; }
+}
+
+/* --------- tema escuro forçado (botão) --------- */
+html[data-theme="dark"] body { background-color: #0f1e1c; color: #e6fffb; }
+html[data-theme="dark"] .navbar { background: #00695c; border-bottom-color: #00534a; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+html[data-theme="dark"] .navbar-brand { color: #d7fffb; }
+html[data-theme="dark"] .menu a { color: #eaffff; }
+html[data-theme="dark"] .menu a:hover { background: rgba(255,255,255,.12); }
+html[data-theme="dark"] .menu a[href*="login"], html[data-theme="dark"] .menu a[href*="registrar"]{ background: #0aa08f; color: #0b1a18; }
+html[data-theme="dark"] .menu a[href*="login"]:hover, html[data-theme="dark"] .menu a[href*="registrar"]:hover{ background: #067e71; color: #eaffff; }
+html[data-theme="dark"] .menu > div > button{ background: rgba(255,255,255,.18); color: #ecfffd; }
+html[data-theme="dark"] .menu > div > button:hover{ background: rgba(255,255,255,.28); }
+html[data-theme="dark"] .menu > div > div{ background: #0f2321; border-color: #1a3a37; box-shadow: 0 14px 28px rgba(0,0,0,.45); }
+html[data-theme="dark"] .menu form button{ color: #c7fffa; }
+html[data-theme="dark"] .menu form button:hover{ background: #132f2c; }
+
+html[data-theme="dark"] .messages div{ background: #0f3b36; color: #9ff0e8; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .account-box,
+html[data-theme="dark"] .confirm-box,
+html[data-theme="dark"] .registro-concluido,
+html[data-theme="dark"] .checkout-message {
+  background: #0f2321; color: #dffcf9; border-color: #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.4);
+}
+
+html[data-theme="dark"] .form-label { color: #78e3d8; }
+html[data-theme="dark"] form input, html[data-theme="dark"] form select, html[data-theme="dark"] form textarea{ background: #102725; color: #dffcf9; border-color: #1a3a37; }
+html[data-theme="dark"] form input:focus, html[data-theme="dark"] form select:focus, html[data-theme="dark"] form textarea:focus{ border-color: #00d2bf; box-shadow: 0 0 0 3px rgba(0,210,191,.25); }
+html[data-theme="dark"] form small { color: #9ad8d1; }
+html[data-theme="dark"] form p[style*="color: red"] { color: #ffb4b4 !important; }
+
+html[data-theme="dark"] .btn,
+html[data-theme="dark"] button,
+html[data-theme="dark"] a.btn,
+html[data-theme="dark"] .account-box a,
+html[data-theme="dark"] .registro-concluido a,
+html[data-theme="dark"] .checkout-message a,
+html[data-theme="dark"] .confirm-box button { background: #0aa08f; color: #07201d; }
+html[data-theme="dark"] .btn:hover,
+html[data-theme="dark"] button:hover,
+html[data-theme="dark"] a.btn:hover,
+html[data-theme="dark"] .account-box a:hover,
+html[data-theme="dark"] .registro-concluido a:hover,
+html[data-theme="dark"] .checkout-message a:hover,
+html[data-theme="dark"] .confirm-box button:hover { background: #067e71; color: #eaffff; }
+html[data-theme="dark"] button[style*="not-allowed"]{ background: #3a4a49 !important; color: #b7c5c4 !important; }
+
+html[data-theme="dark"] .col-md-4{ background: #0f2321; border: 1px solid #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+html[data-theme="dark"] .col-md-4:hover{ box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+
+html[data-theme="dark"] table{ background: #0f2321; border: 1px solid #1a3a37; box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+html[data-theme="dark"] table th, html[data-theme="dark"] table td{ border-bottom-color: #1a3a37; color: #dffcf9; }
+html[data-theme="dark"] table th{ background: #10302d; color: #9ff0e8; }
+html[data-theme="dark"] table td a{ color: #ff9292; }
+html[data-theme="dark"] table tr:last-child td{ background: #102725; }
+
+html[data-theme="dark"] .produto-detalhe-img{ box-shadow: 0 10px 26px rgba(0,0,0,.5); }
+html[data-theme="dark"] .card-title{ color: #c8fff7; }
+
+html[data-theme="dark"] footer{ background: #002d28; color: #c7fffa; }
+html[data-theme="dark"] footer a{ color: #58e6f0; }
+html[data-theme="dark"] footer a:hover{ color: #8ff3fa; }
+
+/* --------- botão de alternância (claro/escuro) --------- */
+.theme-toggle{
+  border: 0;
+  background: rgba(255,255,255,.25);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform .15s ease, background .2s ease;
+}
+.theme-toggle:hover{ background: rgba(255,255,255,.35); transform: translateY(-1px); }
+.theme-toggle:active{ transform: translateY(0); }
+.theme-toggle .icon{ display: inline-block; width: 1.2em; text-align: center; }
